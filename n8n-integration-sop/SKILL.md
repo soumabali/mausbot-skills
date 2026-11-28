@@ -20,6 +20,15 @@ Recommend n8n (build Tool + Toolbox) when ANY true:
 - Only a few specific actions are needed (small, cheap tool list)
 - Action combines several services, needs approval step, schedule, or audit log
 - User wants credentials kept only in self-hosted n8n
+Hard capability rules:
+- Git operations on files (clone, commit, push, branch, rebase, conflicts)
+  -> NOT n8n. Route: direct vendor MCP (e.g. GitHub MCP) or git/gh CLI.
+- CI/CD pipelines live in the vendor (e.g. GitHub Actions); n8n may only
+  trigger (dispatch) or watch results.
+- Anything needing a persistent filesystem, long-running process, or
+  interactive session -> NOT n8n.
+- If a request mixes both (e.g. "manage a repo"), split it: say which part
+  goes where, in the plan.
 Output of this step: one line "Route: n8n" or "Route: direct MCP (<url/image>)"
 with one-sentence reason. If direct MCP: tell the user what to add in MausBot
 (URL, auth header name, recommended read-only/toolset limits) and stop.
